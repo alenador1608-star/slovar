@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Словарь сленга | Эстетичный гид по языку подростков</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Poppins', sans-serif;
+            background: linear-gradient(145deg, #f9f5f0 0%, #f0e9e0 100%);
+            color: #4a3b2c;
+            padding: 30px 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Декоративные фоновые элементы */
+        body::before {
+            content: "🌸";
+            font-size: 180px;
+            position: fixed;
+            bottom: -40px;
+            left: -60px;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+
+        body::after {
+            content: "✨";
+            font-size: 140px;
+            position: fixed;
+            top: 20px;
+            right: -30px;
+            opacity: 0.08;
+            pointer-events: none;
+            transform: rotate(10deg);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Шапка */
+        .header {
+            text-align: center;
+            margin-bottom: 45px;
+            backdrop-filter: blur(8px);
+            background: rgba(255, 248, 240, 0.7);
+            padding: 30px 20px;
+            border-radius: 70px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #e0a39c, #b8b0d4, #a7c7b0);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #8b7a6b;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e7dfd7;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            color: #a07a6b;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Панель управления */
+        .controls {
+            background: rgba(255, 252, 245, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 20px 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(255, 245, 235, 0.8);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 1rem;
+            border: 1px solid #e5d5cc;
+            border-radius: 60px;
+            outline: none;
+            background: white;
+            transition: all 0.25s;
+            margin-bottom: 18px;
+            font-family: inherit;
+            color: #4a3b2c;
+        }
+
+        .search-box:focus {
+            border-color: #c9b0a0;
+            box-shadow: 0 0 0 4px rgba(201, 176, 160, 0.2);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 8px 22px;
+            border: none;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            background: #f2ede8;
+            color: #6e5e4f;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            backdrop-filter: blur(4px);
+        }
+
+        .filter-btn.active {
+            background: #dccfc4;
+            color: #3f3024;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-btn:hover {
+            background: #e6dbd2;
+            transform: translateY(-1px);
+        }
+
+        /* Сетка карточек */
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        /* Карточка слова — эстетичная */
+        .word-card {
+            background: rgba(255, 253, 250, 0.9);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 22px;
+            transition: all 0.25s;
+            border: 1px solid #f2e4db;
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.05);
+        }
+
+        .word-card:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+            box-shadow: 0 24px 36px -12px rgba(100, 70, 60, 0.12);
+            border-color: #f0ddd2;
+        }
+
+        .word-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #785f4f;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .word-title span {
+            font-size: 0.7rem;
+            background: #f0e5de;
+            padding: 5px 12px;
+            border-radius: 50px;
+            color: #8f6e5c;
+            font-weight: 500;
+        }
+
+        .meaning {
+            font-size: 1rem;
+            line-height: 1.45;
+            color: #6b5a4b;
+            margin-bottom: 14px;
+            padding-left: 4px;
+        }
+
+        .example {
+            background: #fcf7f2;
+            padding: 12px 16px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            color: #a1826e;
+            border-left: 4px solid #e0bcab;
+            margin-top: 12px;
+            font-style: normal;
+        }
+
+        .example::before {
+            content: "📖 ";
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        /* Статистика */
+        .stats {
+            text-align: center;
+            margin-top: 40px;
+            padding: 14px;
+            background: rgba(255, 248, 240, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            color: #7d695a;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 55px;
+            font-size: 0.75rem;
+            color: #b8a291;
+            padding: 20px;
+            border-top: 1px solid #eeded2;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                padding: 16px;
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .words-grid {
+                grid-template-columns: 1fr;
+            }
+            .word-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🌸 словарь сленга 🌸</h1>
+        <p>80 слов, которые дарят настроение и понимание</p>
+        <div class="badge">✨ индивидуальный проект · эстетичный гид ✨</div>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔎 ищи по слову, значению или примеру... (например, «вайб» или «кринж»)">
+        <div class="filter-buttons" id="filterButtons">
+            <button data-cat="all" class="filter-btn active">🍃 все слова</button>
+            <button data-cat="emotions" class="filter-btn">😌 слова-оценки</button>
+            <button data-cat="internet" class="filter-btn">📱 интернет</button>
+            <button data-cat="gamer" class="filter-btn">🎮 геймерский</button>
+            <button data-cat="school" class="filter-btn">📚 школьный</button>
+            <button data-cat="subculture" class="filter-btn">🎧 субкультурный</button>
+        </div>
+    </div>
+
+    <div id="wordsGrid" class="words-grid"></div>
+    <div id="stats" class="stats"></div>
+    <footer>
+        💬 словарь создан с любовью для проекта «сленг в речи подростков»<br>
+        неформальная лексика — уютна в кругу друзей ✨
+    </footer>
+</div>
+
+<script>
+    const wordsData = [
+        // 😌 Слова-оценки (emotions) — 16 шт
+        { word: "имба / имбовый", meaning: "нечто отличное, лучшее, сильное", example: "этот ролик — чистая имба", category: "emotions" },
+        { word: "кринж / кринжовый", meaning: "чувство стыда за других, неловкость", example: "его выступление на сцене — полный кринж", category: "emotions" },
+        { word: "рофл", meaning: "очень смешно, ситуация достойная смеха", example: "посмотри, как он упал, рофл", category: "emotions" },
+        { word: "зашквар", meaning: "позор, недостойный поступок", example: "прийти неподготовленным — зашквар", category: "emotions" },
+        { word: "хайп", meaning: "ажиотаж, модная тема", example: "весь класс в хайпе по новому сериалу", category: "emotions" },
+        { word: "треш", meaning: "безумие, хаос", example: "что вчера было? треш полный", category: "emotions" },
+        { word: "бомба / бомбический", meaning: "очень круто, отлично", example: "твоя новая причёска — просто бомба", category: "emotions" },
+        { word: "жесть", meaning: "выражение сильного испуга или удивления", example: "жесть, как ты это сделал?", category: "emotions" },
+        { word: "кек", meaning: "смешно, аналог «лол»", example: "он сказал это с серьёзным лицом, кек", category: "emotions" },
+        { word: "вайб", meaning: "атмосфера, настроение", example: "в этой компании плохой вайб", category: "emotions" },
+        { word: "токсичный", meaning: "негативный, агрессивный человек", example: "не общайся с ним, он токсичный", category: "emotions" },
+        { word: "без базара", meaning: "без проблем, договорились", example: "скинешь домашку? — без базара", category: "emotions" },
+        { word: "по факту", meaning: "согласие, истина", example: "по факту, ты сам виноват", category: "emotions" },
+        { word: "база", meaning: "истина, правда", example: "ты это сказал? — база", category: "emotions" },
+        { word: "лютый", meaning: "очень сильный", example: "у меня лютый недосып", category: "emotions" },
+        { word: "хилловый", meaning: "слабый, плохой", example: "у него хилловая защита", category: "emotions" },
+        // 📱 Интернет
+        { word: "краш", meaning: "объект обожания", example: "мой краш лайкнул моё фото", category: "internet" },
+        { word: "шипперить", meaning: "представлять двоих в отношениях", example: "я шипперю этих блогеров", category: "internet" },
+        { word: "чекать", meaning: "проверять, смотреть", example: "чекни расписание", category: "internet" },
+        { word: "пруфы", meaning: "доказательства", example: "скинь пруфы", category: "internet" },
+        { word: "скам / скамер", meaning: "обман, мошенник", example: "не переходи по ссылке, это скам", category: "internet" },
+        { word: "лс", meaning: "личные сообщения", example: "отпиши в лс", category: "internet" },
+        { word: "ор", meaning: "сильное удивление или смех", example: "ор, я не знал", category: "internet" },
+        { word: "мб", meaning: "может быть", example: "мб завтра пойдём?", category: "internet" },
+        { word: "хз", meaning: "не знаю", example: "хз, как решать", category: "internet" },
+        { word: "пж / пжлст", meaning: "пожалуйста", example: "скинь ссылку, пж", category: "internet" },
+        { word: "спс / пасиб", meaning: "спасибо", example: "спс за помощь", category: "internet" },
+        { word: "рили", meaning: "действительно", example: "ты рили это сделал?", category: "internet" },
+        { word: "сорян", meaning: "извини", example: "сорян, я опоздал", category: "internet" },
+        { word: "кст / кста", meaning: "кстати", example: "кст, завтра контрольная", category: "internet" },
+        { word: "донатить", meaning: "переводить деньги стримеру", example: "я доначу любимому стримеру", category: "internet" },
+        { word: "флексить", meaning: "хвастаться успехом", example: "он флексит новыми кроссовками", category: "internet" },
+        // 🎮 Геймерский
+        { word: "нуб", meaning: "новичок, неумелый", example: "ты нуб, если не знаешь", category: "gamer" },
+        { word: "агриться", meaning: "злиться, раздражаться", example: "не агрься", category: "gamer" },
+        { word: "лагать / лаг", meaning: "зависать", example: "мой ноут лагает", category: "gamer" },
+        { word: "фармить", meaning: "добывать ресурсы/лайки", example: "он фармит просмотры", category: "gamer" },
+        { word: "гринд", meaning: "рутинная работа", example: "дз по алгебре — это гринд", category: "gamer" },
+        { word: "про-игрок", meaning: "очень умелый", example: "он в футболе как про-игрок", category: "gamer" },
+        { word: "читер", meaning: "жульничает", example: "не будь читером", category: "gamer" },
+        { word: "абилка", meaning: "способность", example: "это его главная абилка", category: "gamer" },
+        { word: "хп", meaning: "здоровье", example: "у меня хп на нуле", category: "gamer" },
+        { word: "фраг", meaning: "устранение, победа", example: "он сделал 10 фрагов", category: "gamer" },
+        { word: "респауниться", meaning: "появиться заново", example: "он респаунился через 5 минут", category: "gamer" },
+        { word: "скилл", meaning: "навык", example: "у него высокий скилл", category: "gamer" },
+        { word: "лвл", meaning: "уровень", example: "это лвл выше твоего", category: "gamer" },
+        { word: "пвп", meaning: "соревнование 1×1", example: "у нас был пвп в споре", category: "gamer" },
+        { word: "афк", meaning: "отошёл от клавиатуры", example: "я афк, позвони позже", category: "gamer" },
+        { word: "спойлерить", meaning: "раскрывать сюжет", example: "не спойлерь концовку", category: "gamer" },
+        // 📚 Школьный
+        { word: "домашка / дз", meaning: "домашнее задание", example: "домашку по русскому списать?", category: "school" },
+        { word: "контроха", meaning: "контрольная работа", example: "сегодня контроха", category: "school" },
+        { word: "ботать", meaning: "усердно учить", example: "придётся ботать всю ночь", category: "school" },
+        { word: "слить", meaning: "провалить экзамен или предать", example: "я слил экзамен", category: "school" },
+        { word: "физра", meaning: "физкультура", example: "физру отменили", category: "school" },
+        { word: "классуха", meaning: "классный руководитель", example: "классуха вызвала родителей", category: "school" },
+        { word: "пара", meaning: "два урока подряд", example: "первая пара — математика", category: "school" },
+        { word: "окна", meaning: "окна в расписании", example: "у меня сегодня два окна", category: "school" },
+        { word: "шпора", meaning: "шпаргалка", example: "запиши формулы на шпору", category: "school" },
+        { word: "халява", meaning: "лёгкая оценка", example: "там халява", category: "school" },
+        { word: "списывать", meaning: "копировать", example: "дай списать", category: "school" },
+        { word: "лаба", meaning: "лабораторная работа", example: "лабу не сделал", category: "school" },
+        { word: "самостоялка", meaning: "самостоятельная", example: "сегодня самостоялка", category: "school" },
+        { word: "несдача", meaning: "проваленный зачёт", example: "несдача по физике", category: "school" },
+        { word: "зачётка", meaning: "зачётная книжка", example: "поставьте в зачётку", category: "school" },
+        { word: "вышка", meaning: "высшая математика", example: "вышку не понимаю", category: "school" },
+        // 🎧 Субкультурный
+        { word: "альтушка", meaning: "девушка альтернативного стиля", example: "она одевается как альтушка", category: "subculture" },
+        { word: "скуф", meaning: "мужчина с немодным поведением", example: "не будь скуфом", category: "subculture" },
+        { word: "форсить", meaning: "навязчиво продвигать", example: "хватит форсить эту песню", category: "subculture" },
+        { word: "сигма", meaning: "одинокий успешный тип", example: "он сигма", category: "subculture" },
+        { word: "нормис", meaning: "обычный человек", example: "ты нормис", category: "subculture" },
+        { word: "тюбик", meaning: "худой низкий парень", example: "выглядит как тюбик", category: "subculture" },
+        { word: "пудж", meaning: "крупный парень", example: "он пудж", category: "subculture" },
+        { word: "душнила", meaning: "занудный человек", example: "не будь душнилой", category: "subculture" },
+        { word: "бумер", meaning: "человек старшего поколения", example: "окей, бумер", category: "subculture" },
+        { word: "зумер", meaning: "поколение z", example: "мы зумеры", category: "subculture" },
+        { word: "миллениал", meaning: "поколение y", example: "он миллениал", category: "subculture" },
+        { word: "краш-тест", meaning: "проверка симпатии", example: "устрой ему краш-тест", category: "subculture" },
+        { word: "антихайп", meaning: "игнорирование модного", example: "он антихайпит", category: "subculture" },
+        { word: "шеймить", meaning: "стыдить", example: "не шейми её", category: "subculture" },
+        { word: "фейспалм", meaning: "жест от стыда", example: "услышал и сделал фейспалм", category: "subculture" },
+        { word: "залипать", meaning: "долго смотреть", example: "залипаю в тиктоке", category: "subculture" }
+    ];
+
+    let currentCategory = "all";
+    let searchQuery = "";
+
+    function renderDictionary() {
+        let filtered = wordsData.filter(item => {
+            const matchesCategory = currentCategory === "all" || item.category === currentCategory;
+            const matchesSearch = searchQuery === "" ||
+                item.word.toLowerCase().includes(searchQuery) ||
+                item.meaning.toLowerCase().includes(searchQuery) ||
+                item.example.toLowerCase().includes(searchQuery);
+            return matchesCategory && matchesSearch;
+        });
+
+        const grid = document.getElementById("wordsGrid");
+        const statsDiv = document.getElementById("stats");
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<div style="text-align:center; padding:50px; background: rgba(255,245,235,0.7); border-radius:50px;">🍃 ничего не нашлось... попробуй другие слова 🍃</div>`;
+            statsDiv.innerHTML = `показано 0 из ${wordsData.length} слов`;
+            return;
+        }
+
+        const categoryLabels = {
+            emotions: "😌 оценка", internet: "📱 интернет", gamer: "🎮 геймер", school: "📚 школа", subculture: "🎧 субкультура"
+        };
+
+        let html = "";
+        for (let item of filtered) {
+            html += `
+                <div class="word-card">
+                    <div class="word-title">
+                        ${item.word}
+                        <span>${categoryLabels[item.category] || item.category}</span>
+                    </div>
+                    <div class="meaning">${item.meaning}</div>
+                    <div class="example">${item.example}</div>
+                </div>
+            `;
+        }
+        grid.innerHTML = html;
+        statsDiv.innerHTML = `✨ показано ${filtered.length} из ${wordsData.length} слов · говори с душой, но знай меру ✨`;
+    }
+
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value.toLowerCase();
+        renderDictionary();
+    });
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            filterBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentCategory = btn.getAttribute("data-cat");
+            renderDictionary();
+        });
+    });
+
+    renderDictionary();
+</script>
+</body>
+</html>
